@@ -1,0 +1,29 @@
+Table categories {
+  id integer [primary key]
+  name varchar
+}
+
+Table goods {
+  id integer [primary key]
+  name varchar
+  description text
+  price float
+  category_id integer [ref: > categories.id]
+}
+
+Table warehouse {
+  store_id integer [ref: - store.id]
+  size float
+}
+
+Table stored_goods {
+  //Junction table
+  goods_id integer [ref: > goods.id]
+  warehouse_id integer [ref: > warehouse.store_id]
+  quantity integer
+}
+
+Table store {
+  id integer
+  address text
+}
