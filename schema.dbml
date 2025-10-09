@@ -1,29 +1,43 @@
-Table categories {
-  id integer [primary key]
-  name varchar
+Table Users {
+  id integer [pk, increment]
+  name varchar(255) [not null]
+  email varchar(255) [unique, not null]
+  password_hash varchar(255) [not null]
+  registration_date timestamp [not null, default: `now()`]
 }
 
-Table goods {
-  id integer [primary key]
-  name varchar
+Table Categories {
+  id integer [pk, increment]
+  name varchar(100) [unique, not null]
   description text
-  price float
-  category_id integer [ref: > categories.id]
 }
 
-Table warehouse {
-  store_id integer [ref: - store.id]
-  size float
+Table Products {
+  id integer [pk, increment]
+  name varchar(255) [not null]
+  description text
+  price decimal(10, 2) [not null]
+  stock_quantity integer [not null, default: 0]
+  category_id integer [not null]
 }
 
-Table stored_goods {
-  //Junction table
-  goods_id integer [ref: > goods.id]
-  warehouse_id integer [ref: > warehouse.store_id]
-  quantity integer
+Ref: Categories.id < Products.category_id
+
+Table Orders {
+  id integer [pk, increment]
+  user_id integer [not null]
+  status varchar(50) [not null, default: `pending`]
+  created_at timestamp [not null, default: `now()`]
 }
 
-Table store {
-  id integer
-  address text
+Ref: Users.id < Orders.user_id
+
+Table Order_Items {
+  order_id integer [pk]
+  product_id integer [pk]
+  quantity integer [not null, default: 1]
+  price_at_purchase decimal(10, 2) [not null] 
 }
+
+Ref: Orders.id < Order_Items.order_id
+Ref: Products.id < Order_Items.product_id
